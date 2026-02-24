@@ -1,0 +1,13 @@
+aws_region           = ""
+project              = ""
+environment          = ""
+bucket_name          = ""
+vpc_cidr             = ""
+public_subnet_cidrs  = []
+private_subnet_cidrs = []
+availability_zones   = []
+ami_id               = ""
+instance_type        = ""
+db_name              = ""
+db_user              = ""
+db_password          = ""
