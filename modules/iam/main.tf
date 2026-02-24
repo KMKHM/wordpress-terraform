@@ -30,3 +30,8 @@ resource "aws_iam_instance_profile" "this" {
   name = "${var.project}-${var.environment}-${var.role_name}-profile"
   role = aws_iam_role.this.name
 }
+
+resource "aws_iam_role_policy_attachment" "ssm" {
+  role       = aws_iam_role.this.name
+  policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+}

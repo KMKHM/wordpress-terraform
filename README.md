@@ -40,6 +40,9 @@ cd environments/dev
 cp terraform.tfvars.example terraform.tfvars
 vi terraform.tfvars  # 값 입력
 
+# wp-config.php 작성 후 S3 업로드 (terraform output으로 버킷이름 확인)
+aws s3 cp wp-config.php s3://버킷이름/wordpress/wp-config.php
+
 # 초기화
 terraform init
 

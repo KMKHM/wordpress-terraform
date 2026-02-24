@@ -1,7 +1,8 @@
 #!/bin/bash
-
+# 패키지 업데이트
 yum update -y
 
+# AWS CLI 확인 (Amazon Linux는 기본 설치)
 # EFS 마운트
 yum install -y amazon-efs-utils
 mkdir -p /var/www/html
@@ -14,7 +15,7 @@ yum install -y httpd php php-mysqlnd php-fpm php-json
 # S3에서 설정파일 다운로드
 aws s3 cp s3://${s3_bucket_name}/wordpress/wp-config.php /var/www/html/wp-config.php
 
-# 워드프레스 설치 (EFS에 없을 경우)
+# 워드프레스 설치
 if [ ! -f /var/www/html/wp-login.php ]; then
   cd /tmp
   wget https://wordpress.org/latest.tar.gz
