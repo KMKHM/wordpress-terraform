@@ -4,11 +4,11 @@ AWS 위에 WordPress를 운영하기 위한 Terraform 인프라 코드입니다.
 
 ## 아키텍처
 ```
-인터넷 → Route53 → ALB (퍼블릭 서브넷)
-                    → EC2 Auto Scaling (프라이빗 서브넷)
-                        → EFS (워드프레스 코드 공유)
-                        → RDS MySQL (데이터베이스)
-                        → S3 (설정파일, 미디어)
+인터넷 → ALB (퍼블릭 서브넷)
+     → EC2 Auto Scaling (프라이빗 서브넷)
+     → EFS (워드프레스 코드 공유)
+     → RDS MySQL (데이터베이스)
+     → S3 (설정파일)
 ```
 
 ## 모듈 구조
